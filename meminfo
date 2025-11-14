@@ -1,0 +1,4 @@
+#!/bin/bash
+# Makes /proc/meminfo a little more human readable in the era of GB and TB server RAM.
+
+awk '$2 ~ /^[0-9]+$/ {g = $2/1024/1024; if (g >= 0.01) printf "%-20s %.2f GB\n", $1, g}' /proc/meminfo
